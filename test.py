@@ -69,3 +69,11 @@ def step():
 tk.Button(root, text="Advance", command=step).grid(row=11, column=0, padx=10, pady=10)
  
 root.mainloop()
+
+
+
+
+
+
+foot_frame = Frame(root, bg="#b5daff", width=900, height=50, bd=5, relief=RIDGE)
+foot_frame.grid(row=14, column=1, pady=0, columnspan=5)
