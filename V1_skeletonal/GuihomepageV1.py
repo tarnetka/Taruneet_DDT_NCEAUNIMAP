@@ -6,7 +6,6 @@ from PIL import Image, ImageTk
 import time
 
 root=tk.Tk()
-
 #Title of the window
 root.config(bg="white")
 root.title("NCEA UNIMAP")
@@ -84,9 +83,16 @@ menu_lble.grid(row=3, column=1, sticky="nw", padx=20)
 button_width = 25
 button_height = 2 
 
-uom_button = Button(root, text= "Select UoM Subjects", width=button_width,
+def clear_window():
+    clear_window()
+    frame = tk.Frame(root)
+    frame.grid(row=3, column=3, rowspan=5, sticky="nsew", padx=20, pady=10)
+    label = tk.Label(frame, text="This is the new page")
+    label.grid(row=0, column=0)
+    btn = Button(root, text= "Select UoM Subjects", width=button_width,
                     height=button_height, bg="white", fg="black", highlightbackground="white")
-uom_button.grid(row=4, column=1, padx=20, pady=10)
+
+
 
 Ncea_button = Button(root, text= "Select Ncea subject", width=button_width,
                     height=button_height, bg="white", fg="black", highlightbackground="white")
@@ -144,4 +150,3 @@ root.mainloop()
 
 
 
-root.mainloop()
