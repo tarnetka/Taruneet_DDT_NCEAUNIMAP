@@ -94,6 +94,7 @@ def clear_window():
 
 
 
+
 Ncea_button = Button(root, text= "Select Ncea subject", width=button_width,
                     height=button_height, bg="white", fg="black", highlightbackground="white")
 Ncea_button.grid(row=5, column=1, padx=20, pady=10)
