@@ -4,6 +4,9 @@ import tkinter.ttk as ttk
 from PIL import Image, ImageTk
 import time
 import UomButtonpg
+import NCEAsub 
+import NCEAgrade
+import Elig
 
 ''''''
 root=tk.Tk()
@@ -121,31 +124,33 @@ UoMDeg_button = Button(root, text= "Select UoM Subjects", width=button_width,
                     height=button_height, bg="white", fg="black", highlightbackground="white", command=switch_to_uom)
 UoMDeg_button.grid(row=4, column=1, padx=20, pady=10)
 
+def switch_to_ncea():
+    for widget in root.winfo_children():
+        widget.destroy()
+        
+    NCEAsub.NCEAsub_screen(root)
+
 Ncea_button = Button(root, text= "Select Ncea subject", width=button_width,
-                    height=button_height, bg="white", fg="black", highlightbackground="white")
-Ncea_button.grid(row=5, column=1, padx=20, pady=10)
+                    height=button_height, bg="white", fg="black", highlightbackground="white", command=switch_to_ncea)
+Ncea_button.grid(row=5, column=1, padx=20, pady=10) 
+
+def switch_to_grades():
+    for widget in root.winfo_children():
+        widget.destroy()
+        NCEAgrade.NCEAgrade_screen(root)
+
+grades_button = Button(root, text= "Grades", width=button_width,
+                    height=button_height, bg="white", fg="black", highlightbackground="white", command=switch_to_grades)
+grades_button.grid(row=7, column=1, padx=20, pady=10)
+
+def switch_to_elig():
+    for widget in root.winfo_children():
+        widget.destroy()
+        Elig.elig_screen(root)
 
 Elig_button = Button(root, text= "View Eligibility", width=button_width,
-                    height=button_height, bg="white", fg="black", highlightbackground="white")
+                    height=button_height, bg="white", fg="black", highlightbackground="white", command=switch_to_elig)
 Elig_button.grid(row=6, column=1, padx=20, pady=10)
-
-progress_button = Button(root, text= "View Progress", width=button_width,
-                    height=button_height, bg="white", fg="black", highlightbackground="white")
-progress_button.grid(row=7, column=1, padx=20, pady=10)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 root.mainloop()
