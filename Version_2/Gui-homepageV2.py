@@ -3,6 +3,7 @@ import tkinter as tk
 import tkinter.ttk as ttk
 from PIL import Image, ImageTk
 import time
+import UomButtonpg
 
 ''''''
 root=tk.Tk()
@@ -27,7 +28,7 @@ frame_label = Label(frame_header,
                     font = ("Monaco",40),
                     bg="#b5daff")
 frame_label.grid(row=0, column=1)
-frame_logo = Image.open("images/logo.png")
+
 
 
 
@@ -64,8 +65,7 @@ frame_2 = Frame(root, bg="white")
 frame_2.grid(row=2, column=0, columnspan=5)
 
 
-menu_lble = Label(frame_2, text="Menu", font=("Helvetica 14 bold",28), fg = "black", bg="white")
-menu_lble.grid(row=2, column=1, sticky="nw", padx=10, pady = 20) 
+
 
 '''This is my search scroll bar'''
 frame_2 = Frame(root, bg="white")
@@ -101,10 +101,37 @@ search_button = Button(
         command=search,
         highlightbackground="white",
     )
-search_button.grid(row=1, column=2, padx=20)
+search_button.grid(row=1, column=2, padx=20) 
 
 
+menu_lble = Label(root, text="Menu", font=("Helvetica 14 bold",28), fg = "black", bg="#b5daff")
+menu_lble.grid(row=3, column=1, sticky="nw", padx=20)
 
+button_width = 25
+button_height = 2 
+
+    
+def switch_to_uom():
+    for widget in root.winfo_children():
+        widget.destroy()
+        
+    UomButtonpg.UoM_screen(root)
+  
+UoMDeg_button = Button(root, text= "Select UoM Subjects", width=button_width,
+                    height=button_height, bg="white", fg="black", highlightbackground="white", command=switch_to_uom)
+UoMDeg_button.grid(row=4, column=1, padx=20, pady=10)
+
+Ncea_button = Button(root, text= "Select Ncea subject", width=button_width,
+                    height=button_height, bg="white", fg="black", highlightbackground="white")
+Ncea_button.grid(row=5, column=1, padx=20, pady=10)
+
+Elig_button = Button(root, text= "View Eligibility", width=button_width,
+                    height=button_height, bg="white", fg="black", highlightbackground="white")
+Elig_button.grid(row=6, column=1, padx=20, pady=10)
+
+progress_button = Button(root, text= "View Progress", width=button_width,
+                    height=button_height, bg="white", fg="black", highlightbackground="white")
+progress_button.grid(row=7, column=1, padx=20, pady=10)
 
 
 

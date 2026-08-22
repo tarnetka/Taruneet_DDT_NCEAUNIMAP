@@ -1,7 +1,16 @@
 import sqlite3
-conn = sqlite3.connect('UniMap.db')
-cur = conn.cursor()
+import os
 
+
+DB_PATH = os.path.join(os.path.dirname(__file__),  "UniMap.db")
+
+
+def get_connection():
+    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
+    return sqlite3.connect(DB_PATH)
+
+with get_connection() as conn:
+        cur = conn.cursor()
 
 cur.execute('''CREATE TABLE IF NOT EXISTS Users (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -28,11 +37,13 @@ cur.execute("""CREATE TABLE IF NOT EXISTS University_of_MElbourne_courses (
             """
 )
 
+Maths = ("Mathematics", "Mathematics Standard", 4) 
+cur.execute("""INSERT INTO NCEASubjects (SubjectName, StandardName, Credits),
+            VALUES (?, ?,?)""", Maths)
+
+
+Eng = ("English ")
+
 
 conn.commit()
 conn.close()
-
-    
-               
-        
-
