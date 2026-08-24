@@ -1,75 +1,104 @@
-import tkinter as tk 
+import tkinter as tk
 from tkinter import *
-import database 
+import database
+import homepage
 
-
-
-course = database.get_university_courses()
-
-
-
-def UoM_screen(root):
-    UoM_title = Label(root, text="University of degrees")
-    UoM_title.grid(row=0, column=0, padx=10)
-    explore_deg = tk.Label(root, text="Explore University Degrees", font=("Helvetica 14 bold",28), fg = "black", bg="#b5daff")
-    explore_deg.grid(row=2, column=1, sticky="nw", padx=20)
+'''displays the UoM degree selection page'''
+def UoM_screen(root, user_id):
+    for widget in root.winfo_children():
+        widget.destroy()
+    root.config(bg="white")
+    root.geometry("650x750")
+    
+    frame_header = Frame(root,bg="#b5daff", height=100, width=650, bd=3,relief=RIDGE)
+    frame_header.grid(row=0, column=0, columnspan=2, sticky="ew")
+    frame_header.grid_propagate(False)
+    
+    title = Label(frame_header, text="Explore University Degrees", 
+                  font=("Helvetica",22,"bold"), bg ="#b5daff", fg="black")
+    title.grid(row=0,column=0,columnspan=2,padx=20,pady=25)
+    
+    message = Label(root, text="", bg="white", fg="black",font=("Helvetica",11,"bold")
+    )
+    message.grid(row=1,column=0,columnspan=2,pady=5)
+    
+#creates frame where information about selected degree = displayed
+    info_frame = Frame(root,bg="white",bd=2,relief=RIDGE)
+    info_frame.grid(row=8, column=0, columnspan=2,padx=20,pady=10, sticky="ew")
+    
+    info_label = Label(info_frame, text="Click a degree to view information",
+                       bg="white",fg="black", font=("Helvetica",11))
+    info_label.grid(row=0,column=0,padx=10,pady=10)
     
     
-    def show_arts():
-        arts_info = tk.Frame(root)
-        if arts_info.winfo_ismapped():
-            arts_info.grid_remove()
-            arts_button.config(text="Bachelor of Arts")
-        else:
-            arts_info.grid(row=3, column=0, padx=20, pady=10)
-            arts_button.config(text="Bachelor of Arts ")
-            arts_button = tk.Button(root, text="Bachelor of Arts (BA) - Information", command=show_arts)
-            arts_button.grid(row=3, column=0, padx=20, pady=10)
-            tk.Label(arts_info, text="Duration: 3 yeards").grid(row=0, column=0, sticky="w")
-            tk.Label(arts_info, text="Majors: Humanities, Social Sciences, Arts").grid(row=1, column=0, sticky="w")     
-            show_arts()   
-    
-    def show_science():
-        science_info = tk.Frame()  
-        if science_info.winfo_ismapped():
-            science_info.grid_remove()
-            science_button.config(text="Bachelor of Science")
-        else:
-            science_info.grid(row=4, column=0, padx=20, pady=10)
-            science_button.config(text="Bachelor of Science ")  
-            science_button = tk.Button(root, text="Bachelor of Science (BSc) - Information", command=show_science)
-            science_button.grid(row=4, column=0, padx=20, pady=10)
-            tk.Label(science_info, text="Duration: 3 years").grid(row=3, column=0, sticky="s")
-            show_science()
-    
-    
-    def show_engineering():
-        engineering_info = tk.Frame(root)
-        if engineering_info.winfo_ismapped():
-            engineering_info.grid_remove()
-            engineering_button.config(text="Bachelor of Engineering")
-        else:
-            engineering_info.grid(row=5, column=0, padx=20, pady=10)
-            engineering_button.config(text="Bachelor of Engineering ")
-            engineering_button = tk.Button(root, text="Bachelor of Engineering", command=show_engineering)
-            engineering_button.grid(row=5, column=0, padx=20, pady=10)
-            show_engineering()
-    
-    def show_commerce():
-        commerce_info = tk.Frame(root)
-        if commerce_info.winfo_ismapped():
-            commerce_info.grid_remove()
-            commerce_button.config(text="Bachelor of Commerce")
-        else:
-            commerce_info.grid(row=6, column=0, padx=20, pady=10)
-            commerce_button.config(text="Bachelor of Commerce ")
-            commerce_button = tk.Button(root, text="Bachelor of Commerce", command=show_commerce)
-            commerce_button.grid(row=6, column=0, padx=20, pady=10)
-            show_commerce()
+    '''Function displays information about the selected uni course'''
+    def show_info(course_name,rank_score, required_subjects):
+        duration = "3 Years"
+        description = "No description"
+        if course_name == "bachelor of arts":
+            description = "A flexible degree covering humanities, social sciences, languages, history and media."
+        elif course_name == "bachelor of science":
+            description = "A science degree covering areas such as biological, physical, mathematical and environmental sciences."
+        elif course_name == "Bachelor of Commerce ":
+            description = "Focuses on business, finance, economics and management."
+        elif course_name == "Bachelor of Biomedicine ":
+            description = "Focuses on human biology, molecular science and medical research."
+        elif course_name == "Bachelor of Design ":
+            description = "Combines creative design, digital tools and the built environment."
+            
+        info_label.config(text=f"{course_name}\n\n"
+                          f"Duration: {duration}\n\n"
+                          f"{description}\n\n" 
+                          f"Required Rank Score: {rank_score}\n\n" 
+                          f"Required Subjects: {required_subjects}"
+        )
 
-
-
-    
-
-
-    
+    def selected_course(course_id, course_name):
+    #attempts to save the selected course to database if
+            if database.save_user_course(user_id, course_id): 
+                message.config(
+                    text=f"{course_name} selected!",
+                    fg="black"
+                )
+            else:
+                message.config(
+                    text="You have already selected this degree",
+                    fg="black"
+                )
+                
+    courses = database.get_university_courses()
+    current_row = 2 
+     
+    for course_id, course_name, rank_score, required_subjects in courses:
+        degree_button = Button(
+            root,text=course_name, width=20,height=2,bg="white",fg="black",font=("Helvetica",12,"bold")
+,command=lambda name=course_name, score=rank_score, subjects=required_subjects:
+    show_info(name,score,subjects)
+)
+        degree_button.grid(row=current_row,column=0,padx=20,pady=5)
+        
+        selection_button = Button(root, text="Select", width=10, height=2, bg="#b5daff",
+                                  fg="black",
+                                  command=lambda cid=course_id,name=course_name:
+            selected_course(cid,name))
+        selection_button.grid(row=current_row,column=1,padx=10,pady=5)
+        
+        current_row +=1
+        
+        tk.Button(
+        root,
+        text="Back",
+        width=15,
+        height=2,
+        bg="white",
+        font=("Helvetica", 11, "bold"),
+        command=lambda: homepage.Home_screen(root, user_id)
+    ).grid(
+        row=7,
+        column=0,
+        columnspan=2,
+        pady=20
+    )
+            
+        
+        

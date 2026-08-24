@@ -15,10 +15,6 @@ Main.py -
 
 
 
-Oops 
-
-
-schema 
 
 
 

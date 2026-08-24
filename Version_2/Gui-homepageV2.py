@@ -6,7 +6,6 @@ import time
 import UomButtonpg
 import NCEAsub 
 import NCEAgrade
-import Elig
 
 ''''''
 root=tk.Tk()
@@ -143,14 +142,6 @@ grades_button = Button(root, text= "Grades", width=button_width,
                     height=button_height, bg="white", fg="black", highlightbackground="white", command=switch_to_grades)
 grades_button.grid(row=7, column=1, padx=20, pady=10)
 
-def switch_to_elig():
-    for widget in root.winfo_children():
-        widget.destroy()
-        Elig.elig_screen(root)
-
-Elig_button = Button(root, text= "View Eligibility", width=button_width,
-                    height=button_height, bg="white", fg="black", highlightbackground="white", command=switch_to_elig)
-Elig_button.grid(row=6, column=1, padx=20, pady=10)
 
 
 root.mainloop()
